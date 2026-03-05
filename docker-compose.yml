@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  crypto-experts:
+    build: .
+    container_name: crypto-experts
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - crypto_experts_data:/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  crypto_experts_data:
